@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Knockouts</title>
+  <style>
+    body { font-family: sans-serif; }
+    table { border-collapse: collapse; margin: 20px auto; width: 90%; max-width: 600px; }
+    th, td { border: 1px solid #888; padding: 6px; height: 20px; text-align: center; }
+    th { background: #333; color: #fff; cursor: pointer; user-select: none; }
+    th::after { content: " ↕"; }
+    th[aria-sort="ascending"]::after { content: " ▲"; }
+    th[aria-sort="descending"]::after { content: " ▼"; }
+    body { margin: 0; }
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: url("background.png") center / cover no-repeat;
+  opacity: 0.6;      
+  z-index: -1;
+}
+header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 12px;
+  background: rgba(51, 51, 51, 0.85);
+  color: #fff;
+}
+.logo {
+  width: 80px;
+  height: 80px;
+  object-fit: cover;
+  border: 2px solid #fff;
+  background: #ccc;
+}
+header h1 { margin: 0; }
+td { background: rgba(255, 255, 255, 0.7); }
+  </style>
+</head>
+<body>
+  <header>
+  <img class="logo" src="logo.png" alt="Logo">
+  <h1>Knockouts round 1</h1>
+    <a href="index.html">Main scoreboard</a>
+</header>
+  <table>
+    <thead>
+      <tr><th>Player</th><th>Round 1</th><th>Round 2</th><th>Round 3</th><th>Points</th></tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+  <script src="scores2.js?v=2"></script>
+
+  <script>
+    const tbody = document.querySelector("tbody");
+    const headers = document.querySelectorAll("th");
+
+    for (let i = 0; i < 32; i++) {
+  const row = tbody.insertRow();
+  for (let j = 0; j < 5; j++) {
+    row.insertCell().textContent = scores[i]?.[j] ?? "";
+  }
+}
+
+    headers.forEach((header, col) => {
+      header.addEventListener("click", () => {
+        const ascending = header.getAttribute("aria-sort") !== "ascending";
+
+        const rows = Array.from(tbody.rows).sort((a, b) => {
+          const x = a.cells[col].textContent.trim();
+          const y = b.cells[col].textContent.trim();
+          if (!x || !y) return !x - !y; // blanks go last
+          const result = x.localeCompare(y, undefined, { numeric: true });
+          return ascending ? result : -result;
+        });
+
+        tbody.append(...rows);
+        headers.forEach(h => h.removeAttribute("aria-sort"));
+        header.setAttribute("aria-sort", ascending ? "ascending" : "descending");
+      });
+    });
+  </script>
+</body>
+</html>
