@@ -3,31 +3,53 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Table</title>
+  <title>Scoreboard</title>
   <style>
     body { font-family: sans-serif; }
-    table { border-collapse: collapse; margin: 20px auto; }
-    th, td { border: 1px solid #888; padding: 6px 24px; }
-    th { background: #333; color: #fff; }
-    tbody tr:nth-child(even) { background: #eee; }
+    table { border-collapse: collapse; margin: 20px auto; width: 90%; max-width: 600px; }
+    th, td { border: 1px solid #888; padding: 6px; height: 20px; text-align: center; }
+    th { background: #333; color: #fff; cursor: pointer; user-select: none; }
+    th::after { content: " ↕"; }
+    th[aria-sort="ascending"]::after { content: " ▲"; }
+    th[aria-sort="descending"]::after { content: " ▼"; }
   </style>
 </head>
 <body>
   <table>
     <thead>
-      <tr><th>No.</th><th>Item</th></tr>
+      <tr><th>Player</th><th>Round 1</th><th>Round 2</th><th>Round 3</th><th>Points</th></tr>
     </thead>
-    <tbody id="rows"></tbody>
+    <tbody></tbody>
   </table>
 
   <script>
-    const tbody = document.getElementById("rows");
+    const tbody = document.querySelector("tbody");
+    const headers = document.querySelectorAll("th");
 
-    for (let i = 1; i <= 32; i++) {
+    for (let i = 0; i < 32; i++) {
       const row = tbody.insertRow();
-      row.insertCell().textContent = i;
-      row.insertCell().textContent = `Item ${i}`;
+      for (let j = 0; j < 5; j++) {
+        row.insertCell().contentEditable = "true";
+      }
     }
+
+    headers.forEach((header, col) => {
+      header.addEventListener("click", () => {
+        const ascending = header.getAttribute("aria-sort") !== "ascending";
+
+        const rows = Array.from(tbody.rows).sort((a, b) => {
+          const x = a.cells[col].textContent.trim();
+          const y = b.cells[col].textContent.trim();
+          if (!x || !y) return !x - !y; // blanks go last
+          const result = x.localeCompare(y, undefined, { numeric: true });
+          return ascending ? result : -result;
+        });
+
+        tbody.append(...rows);
+        headers.forEach(h => h.removeAttribute("aria-sort"));
+        header.setAttribute("aria-sort", ascending ? "ascending" : "descending");
+      });
+    });
   </script>
 </body>
 </html>
