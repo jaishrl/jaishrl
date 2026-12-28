@@ -1,3 +1,3 @@
-const scores = ["paul",0,0,0,0
-
+const scores = [
+  ["paul",0,0,0,0]
 ];
