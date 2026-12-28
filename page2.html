@@ -58,7 +58,7 @@ td { background: rgba(255, 255, 255, 0.7); }
     const tbody = document.querySelector("tbody");
     const headers = document.querySelectorAll("th");
 
-    for (let i = 0; i < 32; i++) {
+    for (let i = 0; i < 16; i++) {
   const row = tbody.insertRow();
   for (let j = 0; j < 5; j++) {
     row.insertCell().textContent = scores[i]?.[j] ?? "";
