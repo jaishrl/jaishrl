@@ -12,9 +12,39 @@
     th::after { content: " ↕"; }
     th[aria-sort="ascending"]::after { content: " ▲"; }
     th[aria-sort="descending"]::after { content: " ▼"; }
+    body { margin: 0; }
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: url("background.jpg") center / cover no-repeat;
+  opacity: 0.3;      /* 0 = invisible, 1 = solid */
+  z-index: -1;
+}
+header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 12px;
+  background: rgba(51, 51, 51, 0.85);
+  color: #fff;
+}
+.logo {
+  width: 80px;
+  height: 80px;
+  object-fit: cover;
+  border: 2px solid #fff;
+  background: #ccc;
+}
+header h1 { margin: 0; }
+td { background: rgba(255, 255, 255, 0.7); }
   </style>
 </head>
 <body>
+  <header>
+  <img class="logo" src="logo.png" alt="Logo">
+  <h1>Scoreboard</h1>
+</header>
   <table>
     <thead>
       <tr><th>Player</th><th>Round 1</th><th>Round 2</th><th>Round 3</th><th>Points</th></tr>
